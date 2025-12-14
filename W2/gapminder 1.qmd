@@ -1,0 +1,25 @@
+---
+title: "Gapminder 1"
+format: html
+editor: visual
+---
+
+```{r}
+library(tidyverse)
+library(gapminder)
+
+minor <- gapminder %>%
+  filter(country != "Kuwait") %>%
+  mutate(pop10 = pop / 1e5)
+
+
+```
+
+```{r}
+ggplot(data=minor, mapping = aes(x=lifeExp, y=gdpPercap, color=continent, size= pop10)) +
+  geom_point()+
+  theme_bw()+
+  labs(x = "Life Expectancy", y= "GDP per Capita", size = "Population(100k)")+ 
+  scale_y_continuous(trans="sqrt")+ 
+  facet_grid(~year)
+```

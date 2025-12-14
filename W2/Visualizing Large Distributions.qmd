@@ -1,0 +1,43 @@
+---
+title: "Visualizing large Distributions"
+format: html
+editor: visual
+---
+
+```{r}
+library(nycflights13)
+library(tidyverse)
+```
+
+```{r}
+flights <- nycflights13::flights
+```
+
+```{r}
+ggplot(flights, aes(x=arr_delay)) + geom_histogram( fill="dodgerblue") + xlim(-100,200) + labs(title = "Plane Arrival Delays from NYC Airport",x="Arrival Delay (in minutes)")
+
+```
+
+This graph shows that arrivals typically arrive early, but it is not uncommon by any sense to have late arrivals.
+
+```{r}
+ggplot(flights, aes(x=dep_delay)) + geom_histogram( fill="dodgerblue") + xlim(-10,100) + labs(title = "Plane Departure Delays from NYC Airport",x="Departure Delay (in minutes)")
+```
+
+This graph shows that departures are typically ahead of time with the bulk of departures having a - departure time number. A more detailed graph would help illustrate the frequency of departures more than 25 minutes late.
+
+```{r}
+ggplot(flights, aes(x = dep_delay, y = arr_delay)) +
+  geom_point(alpha = 0.15, color = "dodgerblue") +
+    geom_smooth(method = "lm", se = TRUE, color = "black") +
+  xlim(-50, 200) +
+  ylim(-50, 300) +
+  labs(
+    title = "Relationship Between Departure Arrival Delays",
+    x = "Departure Delay (minutes)",
+    y = "Arrival Delay (minutes)"
+  ) +
+  theme_minimal()
+```
+
+This graph with both variables shows clearly the relationship that is to be expected from departure delay and arrivals. It tends to increase steadily with the length of departure delay. This however fails to illustrate the the bulk of departures and arrivals are around the 0 mark.

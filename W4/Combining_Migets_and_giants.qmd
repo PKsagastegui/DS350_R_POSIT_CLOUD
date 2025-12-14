@@ -1,0 +1,155 @@
+---
+title: "Combining Heights"
+format: html
+editor: visual
+---
+
+```{r}
+pacman::p_load(tidyverse, readr, readxl, downloader, rio, plotly, knitr)
+
+german <- import('https://byuistats.github.io/M335/data/heights/germanconscr.dta') %>% tibble()
+
+baravian <- import('https://byuistats.github.io/M335/data/heights/germanprison.dta') %>% tibble()
+
+west <- import('https://byuistats.github.io/M335/data/heights/Heights_south-east.zip') %>% tibble()
+
+labor <- import('https://raw.githubusercontent.com/hadley/r4ds/main/data/heights.csv') %>% tibble()
+
+wisconsin <- import('https://www.ssc.wisc.edu/nsfh/wave3/NSFH3%20Apr%202005%20release/main05022005.sav') %>% tibble()
+```
+
+German
+
+```{r}
+# german dataset
+
+german_new <- german %>%
+  rename(birth_year = bdec) %>%
+  mutate(height.cm = round(height, 2),
+         height.in = round(height.cm/2.54, 2),
+          study = "german") %>%
+  select(birth_year, height.in, height.cm, study)
+
+kable(head(german_new, 5))
+```
+
+Baravian
+
+```{r}
+baravian_new <- baravian %>%
+  rename(birth_year = bdec) %>%
+  mutate(height.cm = round(height, 2), 
+         height.in = round(height.cm/2.54, 2), 
+         study = "baravian")%>%
+  select(birth_year, height.in, height.cm, study)
+
+kable(head(baravian_new, 5))
+
+```
+
+West
+
+```{r}
+west_new <- west %>%
+  rename(birth_year = GEBJ, height.cm = CMETER) %>%
+  mutate(height.in = round(height.cm/2.54, 2), study = "west")%>%
+  select(birth_year, height.in, height.cm, study)
+
+kable(head(west_new, 5))
+```
+
+Labor
+
+```{r}
+labor_new <- labor %>%
+  filter(sex == "male") %>% 
+  rename(height.in = height) %>%
+  mutate(birth_year = 1950 + age,
+         height.in = round(height.in,2),
+         height.cm = round(height.in*2.54, 2),
+         study = "labor")%>%
+  select(birth_year, height.in, height.cm, study)
+
+kable(head(labor_new, 5))
+```
+
+Wisconsin
+
+```{r}
+wisconsin_new <- wisconsin %>%
+  rename(height.ft = RT216F) %>%
+  mutate(birth_year = DOBY + 1950,
+         height.in = round(height.ft*12 + RT216I, 2),
+         height.cm = round(height.in*2.54, 2),
+         study = "wisconsin")%>%
+  select(birth_year, height.in, height.cm, study)
+
+kable(head(wisconsin_new, 5))
+```
+
+COMBINING DATASETS
+
+```{r}
+new_dataset <- bind_rows(german_new, baravian_new, west_new, labor_new, wisconsin_new)%>%
+  filter(!is.na(height.in), height.in > 0)
+
+kable(head(new_dataset, 10))
+```
+
+PLOT
+
+```{r}
+plot_df <-new_dataset %>%
+  mutate(height.in = as.numeric(height.in)) %>%        # just in case hehe
+  filter(
+    !is.na(height.in), height.in > 0 
+  ) %>%
+  mutate(
+    century = cut(
+      birth_year,
+      breaks = c(1700, 1799, 1899, 1999, 2010),
+      labels = c("1700s", "1800s", "1900s", "2000s"), 
+      right = TRUE
+    )
+  ) %>%
+  drop_na(century)
+
+# calculating century means (inches)
+cent_mean <- plot_df %>%
+  group_by(century) %>%
+  summarise(mean_in = mean(height.in, na.rm = TRUE), .groups = "drop")
+```
+
+```{r}
+ggplot(plot_df, aes(x = height.in, fill = study)) +
+  geom_density(alpha = 0.3, color = NA) + 
+  geom_vline(
+    data = cent_mean,
+    aes(xintercept = mean_in, color = century), 
+    linewidth = 1.2) +
+  scale_color_manual(
+    name = "Century",
+    values = c("1700s" = "orange", "1800s" = "seagreen",
+               "1900s" = "red", "2000s" = "dodgerblue")
+  ) +
+  annotate("text",
+           x = 67.3,
+           y = 0.50, label = "Average:\n67.3 in", # 1700s label
+           color = "orange", hjust = -0.1) +
+  annotate("text",
+           x = 65.3,
+           y = 0.35, label = "Average:\n65.3 in", # 1800s label
+           color = "seagreen", hjust = 1.1) +
+  annotate("text",
+           x = 62.0,
+           y = 0.46, label = "Average:\n62.0 in", # 1900s label
+           color = "red", hjust = -0.125) +
+  annotate("text",
+           x = 61.9,
+           y = 0.54, label = "Average:\n61.9 in", # 2000s label
+           color = "dodgerblue", hjust = 1.1)+
+  labs(x = "Height (inches)", y = "Density", title = "Height Distribution throughout Centuries") +
+  xlim(57, 78)+
+  ylim(0, 0.4)+
+  theme_classic()
+```

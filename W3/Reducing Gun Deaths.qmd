@@ -1,0 +1,108 @@
+---
+title: "Reducing Gun Deaths"
+format: html
+editor: visual
+---
+
+1\
+I was able to narrow down to one unique case while selecting at least one filter from each category.\
+1 \| 0.01%
+
+Shotgun
+
+White
+
+Female
+
+Young Adults 18-29
+
+Southeast
+
+Multiple Victims (1 other person killed in this incident.
+
+Significant Other\
+\
+
+```{r}
+ library(tidyverse)
+```
+
+2
+
+```{r}
+guns <- read_csv('https://raw.githubusercontent.com/fivethirtyeight/guns-data/refs/heads/master/full_data.csv')
+
+guns
+
+guns_clean <- guns %>%
+  mutate(
+    month     = as.integer(month),
+    month_lab = factor(month, 1:12, labels = month.abb),
+    season = factor(
+      c("Winter","Spring","Summer","Fall")[(month %% 12) %/% 3 + 1],
+      levels = c("Winter","Spring","Summer","Fall")
+    ),
+    intent  = factor(replace(as.character(intent), is.na(intent), "Unknown")),
+    age_grp = cut(
+      as.numeric(age),
+      breaks = c(-Inf, 14, 24, 34, 54, 74, Inf),
+      labels = c("≤14","15–24","25–34","35–54","55–74","75+")
+    )
+  )
+```
+
+```{r}
+by_sex_intent <- guns %>%
+  filter(!is.na(sex), !is.na(intent)) %>%
+  count(sex, intent)
+
+ggplot(by_sex_intent, aes(x = sex, y = n, fill = intent)) +
+  geom_col(width = 0.5) +
+  labs(
+    title = "Gun Deaths by Gender",
+    x = NULL, y = "Deaths", fill = "Intent"
+  )
+```
+
+```{r}
+intent_share <- guns %>%
+  filter(!is.na(intent)) %>%
+  count(intent, name = "n") %>%
+  mutate(
+    pct = n / sum(n),
+    intent = reorder(intent, n))
+    
+ggplot(intent_share, aes(x = intent, y = pct, fill = intent)) +
+  geom_col(width = 0.7) +
+  geom_text(aes(label = scales::percent(pct, accuracy = 0.1)),
+            hjust = -0.1, size = 3.5) +
+  coord_flip() + # flip bar graph on its side
+  scale_y_continuous() +
+  labs(x = NULL, y = "Share of deaths", title = "Most Frequent Intent of Gun Deaths", subtitle = "Death Documentations from 2012 -2014")+
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "none") #thanks to paige for the help
+```
+
+This graph clearly illustrates the percentage of deaths by intent. It shows the relationship and share of reason far better than the graphs below.
+
+```{r}
+month_intent <- guns_clean %>%
+  count(month_lab, intent) %>%
+  group_by(intent) %>%
+  mutate(total = sum(n)) %>%
+  ungroup() %>%
+  mutate(intent = reorder(intent, total))
+
+ggplot(month_intent, aes(x = month_lab, y = n, group = 1, color = intent)) +
+  geom_line(linewidth = 1) +
+  geom_point() +
+  facet_wrap( ~intent, scales = "free_y") +
+  labs(
+    x = NULL, y = "Deaths (total across years)",
+    title = "Seasonal patterns by intent"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "none")
+```
+
+This graph shows the \# of deaths by intent throughout the different months. Suicide ranks the highest with homocide and accidental to follow. Undetermined and unknown could be lumped together, we do not know what the distinction is meant to be. You can see that february has all time lows for the 2 highest categories. This could simply be because it is a shorter month. Maybe because its valentines day?

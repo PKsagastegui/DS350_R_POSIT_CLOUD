@@ -1,0 +1,39 @@
+---
+title: "Migets and Giants"
+format: html
+editor: visual
+---
+
+```{r}
+pacman::p_load(tidyverse, readr, readxl, downloader, rio, plotly, knitr)
+
+heights <- rio::import('https://byuistats.github.io/M335/data/heights/Height.xlsx', skip=2)
+```
+
+```{r}
+long_heights <- heights %>% # taking dataset
+  rename(country = `Continent, Region, Country`)%>% 
+  
+  pivot_longer(cols = '1800':'2011', 
+               names_to = "year_decade", 
+               values_to = "height.cm") %>% 
+  
+  mutate(
+    year_decade = as.integer(year_decade),
+    height.cm = as.numeric(height.cm)) %>% 
+  drop_na(height.cm) 
+
+final_table <- long_heights %>% 
+  mutate(height.cm = round(height.cm, 2)) %>% 
+  arrange(year_decade) 
+kable(head(final_table, 10)) 
+```
+
+```{r}
+
+ggplot(final_table, aes(x=year_decade,y=height.cm))+
+  geom_point(data = filter(final_table, country == "Germany"), color = "green", size = 2)+ 
+  geom_line(data = filter(final_table, country == "Germany"), color = "green", size = 1) + 
+  labs(x = "Years", y = "Height (in)", title= "Mean Heights of Countries Over Time")+
+    theme_classic()
+```

@@ -1,0 +1,45 @@
+---
+title: "Tidy Stock Data"
+format: html
+editor: visual
+---
+
+READ DATA
+
+```{r}
+library(tidyverse)
+library(readr)
+library(knitr)
+
+contests_period <- read_rds("https://github.com/byuistats/data/raw/refs/heads/master/Dart_Expert_Dow_6month_anova/Dart_Expert_Dow_6month_anova.RDS")
+```
+
+\
+\
+TIDY UP
+
+```{r}
+#new_contest <- contests_period %>%
+  #filter(variable == "DJIA") %>%
+  #separate(contests_period, sep="-", into = c("start_month", "end_monthYEAR")) %>%
+  #mutate(
+   # end_month = factor(substr(end_monthYEAR, 1, 3), levels = month.abb, labels = month.name),
+    #end_year = as.numeric(substr(end_monthYEAR, nchar(end_monthYEAR)-3, nchar(end_monthYEAR)))
+  #)
+
+#glimpse(new_contest)
+```
+
+MATCH THE TABLE
+
+```{r}
+#wide_contest <- new_contest %>% 
+ # select(end_month, end_year, value) %>%
+ # pivot_wider(values_from = value, names_from = end_year) %>%
+  #arrange(end_month)%>%
+  #mutate(
+  #  across(everything(), ~replace_na(as.character(.), "-"))
+ # )
+  
+#table(wide_contest)
+```

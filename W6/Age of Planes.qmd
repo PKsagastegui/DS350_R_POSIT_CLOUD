@@ -1,0 +1,27 @@
+---
+title: "Age of Planes"
+format: html
+editor: visual
+---
+
+```{r}
+pacman::p_load(tidyverse, readr, readxl, downloader, rio, plotly, nycflights13, gapminder, directlabels, ggthemes, ggrepel, Lahman, kableExtra)
+
+
+
+flights_planes <- flights %>%
+  left_join(planes, by = "tailnum", suffix = c("_flight", "_plane")) %>%
+  mutate(
+    plane_age = year_flight - year_plane,
+    age_group = case_when(
+      plane_age <= 10 ~ "0-10",
+      plane_age <= 20 ~ "11-20",
+      plane_age <= 30 ~ "21-30",
+      plane_age > 30 ~ ">30"
+    )
+  )
+
+kable(head(flights_planes))
+```
+
+\

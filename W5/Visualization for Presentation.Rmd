@@ -1,0 +1,53 @@
+---
+title: "Visualization for Presentation"
+output: html_notebook
+editor_options: 
+  chunk_output_type: console
+---
+
+This is an [R Markdown](http://rmarkdown.rstudio.com) Notebook. When you execute code within the notebook, the results appear beneath the code. 
+
+Try executing this chunk by clicking the *Run* button within the chunk or by placing your cursor inside it and pressing *Ctrl+Shift+Enter*. 
+
+```{r}
+
+library(tidyverse)
+library(scales)
+
+df <- read_csv("W5/fruit-consumption-vs-gdp-per-capita.csv")
+
+df <- df %>%
+  mutate(label = if_else(Entity %in% countries_to_label, Entity, NA_character_))
+
+ggplot(df, aes(x = `GDP per capita, PPP (constant 2021 international $)`,
+               y = `Fruit | 00002919 || Food available for consumption | 0645pc || kilograms per year per capita`,
+               color = `World regions according to OWID`)) +
+  geom_point(size = 2, alpha = 0.9) +
+  
+  
+  
+  
+  scale_x_log10(
+    labels = label_dollar(accuracy = 1, suffix = "", scale = 1),
+    breaks = c(1000, 2000, 5000, 10000, 20000, 50000, 100000)
+  ) +
+  scale_y_continuous(
+    breaks = seq(0, 500, 100),
+    labels = function(x) paste0(x, " kg")
+  ) +
+  scale_color_brewer(palette = "Set2", name = NULL) +
+  labs(
+    x = "GDP per capita (constant US$)",
+    y = "Fruit supply per person (kilograms per year)",
+    title = "Fruit supply per person vs. GDP per capita",
+    caption = "Source: FAO food balance sheets + GDP per capita (e.g., World Bank/OWID)"
+  ) +
+  theme(
+    panel.grid.major = element_line(linetype = "dashed", linewidth = 0.25, colour = "white"),
+    plot.title = element_text(face = "bold"),
+    legend.position = c(0.94, 0.35),
+    legend.background = element_rect(fill = alpha("white", 0.8), colour = NA),
+    plot.margin = margin(10, 20, 10, 10)
+  )
+
+```

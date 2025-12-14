@@ -1,0 +1,17 @@
+---
+title: "First Quarto File"
+format:
+  html:
+    code-fold: true
+    code-line-numbers: true
+---
+
+The PuddingThis is a playfully morbid graph which keeps things fun and gives you an idea for how much freedom you have to visualizations.Life ExpectancyLife expectancy has risen steadily worldwide with occasional dip. 2021 had a worrysome drip likely due Covid related deaths. Whether it was due to Covid or the vaccine, that is up to your discresion.
+
+DemocracyIt clearly shows political trends without needing many words. It lets the title and geograohic color categorizations tell the story.
+
+```{r}
+plot(1:20)
+```
+
+

@@ -1,0 +1,111 @@
+---
+title: "Chipotle Purr"
+output: html_document
+date: "2025-12-01"
+---
+
+#CHIPOTLE
+
+```{r setup, include=FALSE}
+library(tidyverse)
+
+x <- '{"Monday":94,"Tuesday":76,"Wednesday":89,"Thursday":106,"Friday":130,"Saturday":128,"Sunday":58}'
+
+
+tib_fun1 <- function(string){
+
+datatibble <- tibble(
+  day = str_extract_all(x, '[A-Za-z]+')%>% 
+    unlist(),
+  
+  visits = str_extract_all(x, '[0-9]+')%>%
+    unlist() %>%
+    as.integer()
+)
+
+return(datatibble)
+
+}
+
+tib_fun1(x)
+```
+
+```{r}
+get_max_day <- function(tbl) {
+  
+  tbl %>%
+    arrange(desc(visits)) %>%
+    slice(1)
+}
+
+
+
+dat <- tib_fun1(x)
+get_max_day(dat)
+```
+
+##TRYING TO FIX \^ to grab ALL largest
+
+```{r}
+get_max_day <- function(tbl) {
+  
+  tbl %>%
+    filter(value == max(visits)) %>%
+    pull(day) %>%
+    paste(collapse = ', ')
+}
+
+
+
+#get_max_day(str3)
+
+```
+
+#CHIPOTLE PURR R sucks at loops. Can be slow in Python Pandas df
+
+use chip for loops
+
+chip %\>% pluck("function", 2)
+
+```{r}
+data <- read.csv("https://byuistats.github.io/M335/data/chipotle_reduced.csv")
+
+
+```
+
+```{r}
+chip$get_max_day[2]
+
+chip [[21]][2]
+
+chip %>% pluck("get_max_day", 2)
+
+new_chip <- chip %>%
+  mutate(
+    pop_day = map(day, visits)
+    most_pop_day = map(popularity_by_day, popular_day)
+  
+  )
+
+glimpse(new_chip)
+
+new_chip %>% pluck("pop_day", 2, 2 )
+```
+
+##unnesting
+
+```{r}
+visit_distribution <- new_chip %>%
+  unnest()
+  select()
+  drop_na()
+
+most_pop_day <- new_chip %>%
+  select(most_pop_day) %>%
+  unnest(cols= most_pop_day) %>%
+  str_split(",")
+  
+
+
+
+```

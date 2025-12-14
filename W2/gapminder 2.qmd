@@ -1,0 +1,35 @@
+---
+title: "Gapminder 2"
+format: html
+editor: visual
+---
+
+```{r}
+library(tidyverse)
+library(gapminder)
+
+minor <- gapminder %>%
+  filter(country != "Kuwait") %>%
+  mutate(pop10 = pop / 1e5)
+
+mean.data <- minor %>%
+  group_by(continent, year) %>%
+  summarise(weighted.mean = weighted.mean(gdpPercap,na.rm =TRUE), pop10 = pop10) 
+```
+
+```{r}
+
+ggplot(data=minor, mapping = aes(x=year, y=gdpPercap, color=continent, size= pop10)) + 
+  geom_point()+
+  geom_line(aes(group=country), linewidth = 0.5)+ #making lines associated with countries
+  geom_point(data=mean.data, aes(x=year, y=weighted.mean, size = pop10), color = "black", inherit.aes = FALSE)+
+  geom_line(data=mean.data, aes(x=year, y=weighted.mean), color = "black", linewidth = 0.5)+
+  theme_bw()+ 
+  labs(x = "Year", y= "GDP per Capita", size = "Population(100k)")+ 
+  facet_grid(~continent) +
+  scale_size_continuous(
+    breaks = c(100, 200, 300),
+    labels= c("10000", "20000", "30000")) 
+```
+
+\

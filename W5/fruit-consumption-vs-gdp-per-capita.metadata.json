@@ -1,0 +1,68 @@
+{
+  "chart": {
+    "title": "Fruit consumption vs. GDP per capita",
+    "subtitle": "Average per capita fruit supply, measured in kilograms per year versus gross domestic product (GDP) per capita, adjusted for inflation and differences in living costs between countries.",
+    "note": "GDP per capita is expressed in [international-$](#dod:int_dollar_abbreviation) at 2021 prices.",
+    "citation": "Food and Agriculture Organization of the United Nations (2024); Eurostat, OECD, IMF, and World Bank (2025)",
+    "originalChartUrl": "https://ourworldindata.org/grapher/fruit-consumption-vs-gdp-per-capita?v=1&csvType=full&useColumnShortNames=false",
+    "selection": []
+  },
+  "columns": {
+    "Fruit | 00002919 || Food available for consumption | 0645pc || kilograms per year per capita": {
+      "titleShort": "Yearly per capita supply of fruit",
+      "titleLong": "Yearly per capita supply of fruit",
+      "descriptionShort": "Quantity that is available for consumption at the end of the supply chain. It does not account for consumer waste, so the quantity that is actually consumed may be lower.",
+      "descriptionProcessing": "* Per-capita values were obtained by dividing total figures by Our World in Data's population.\n* For regions defined by FAOSTAT, per-capita values were calculated using FAOSTAT's original population data, if available.\n* This data was originally given per-capita by FAOSTAT. We converted this data into total figures by multiplying by FAOSTAT's population.\n",
+      "shortUnit": "kg",
+      "unit": "kilograms per year per capita",
+      "timespan": "1961-2022",
+      "type": "Numeric",
+      "owidVariableId": 1020564,
+      "shortName": "fruit__00002919__food_available_for_consumption__0645pc__kilograms_per_year_per_capita",
+      "lastUpdated": "2025-03-17",
+      "nextUpdate": "2026-03-17",
+      "citationShort": "Food and Agriculture Organization of the United Nations (2024) – processed by Our World in Data",
+      "citationLong": "Food and Agriculture Organization of the United Nations (2024) – processed by Our World in Data. “Yearly per capita supply of fruit” [dataset]. Food and Agriculture Organization of the United Nations, “Food Balances: Food Balances (-2013, old methodology and population)”; Food and Agriculture Organization of the United Nations, “Food Balances: Food Balances (2010-)” [original data].",
+      "fullMetadata": "https://api.ourworldindata.org/v1/indicators/1020564.metadata.json"
+    },
+    "GDP per capita, PPP (constant 2021 international $)": {
+      "titleShort": "GDP per capita",
+      "titleLong": "GDP per capita - World Bank – In constant international-$",
+      "descriptionShort": "Average economic output per person in a country or region per year. This data is adjusted for inflation and differences in living costs between countries.",
+      "descriptionKey": [
+        "GDP per capita is a comprehensive measure of people's average income. It helps compare income levels across countries and track how they change over time. It is especially useful for understanding trends in economic growth and living standards.",
+        "GDP per capita is calculated as the value of all final goods and services produced each year in a country (the [gross domestic product](#dod:gdp)), divided by the population. It represents the average economic output per person.",
+        "This indicator shows the large inequality between people in different countries. In the poorest countries, average incomes are below $1,000 per year; in rich countries, they are more than 50 times higher.",
+        "This data is expressed in constant international dollars to adjust for inflation and differences in living costs between countries. Read more in our article, [What are international dollars?](https://ourworldindata.org/international-dollars)",
+        "This data comes from the World Bank and starts in 1990. For estimates going back several centuries, explore our chart of GDP per capita from the [Maddison Project Database](https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database)."
+      ],
+      "shortUnit": "$",
+      "unit": "international-$ in 2021 prices",
+      "timespan": "1990-2024",
+      "type": "Numeric",
+      "owidVariableId": 1107059,
+      "shortName": "ny_gdp_pcap_pp_kd",
+      "lastUpdated": "2025-09-08",
+      "nextUpdate": "2026-09-08",
+      "citationShort": "Eurostat, OECD, IMF, and World Bank (2025) – with minor processing by Our World in Data",
+      "citationLong": "Eurostat, OECD, IMF, and World Bank (2025) – with minor processing by Our World in Data. “GDP per capita – World Bank – In constant international-$” [dataset]. Eurostat, OECD, IMF, and World Bank, “World Development Indicators 122” [original data].",
+      "fullMetadata": "https://api.ourworldindata.org/v1/indicators/1107059.metadata.json"
+    },
+    "World region according to OWID": {
+      "titleShort": "World region according to OWID",
+      "titleLong": "World region according to OWID",
+      "descriptionShort": "Regions defined by Our World in Data, which are used in OWID charts and maps.",
+      "unit": "",
+      "timespan": "2023-2023",
+      "type": "Continent",
+      "owidVariableId": 900801,
+      "shortName": "owid_region",
+      "lastUpdated": "2023-01-01",
+      "citationShort": "Our World in Data – processed by Our World in Data",
+      "citationLong": "Our World in Data – processed by Our World in Data. “World region according to OWID” [dataset]. Our World in Data, “Regions” [original data].",
+      "fullMetadata": "https://api.ourworldindata.org/v1/indicators/900801.metadata.json"
+    }
+  },
+  "dateDownloaded": "2025-12-11",
+  "activeFilters": {}
+}

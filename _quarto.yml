@@ -1,0 +1,47 @@
+project:
+  type: website
+  output-dir: docs # Important: This tells Quarto to generate the website files in a folder called 'docs'
+
+website:
+  title: "Portfolio: Preston Sagastegui" # You can update this
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: "Weekly Work" # Dropdown menu title
+        menu:
+          - text: "Week 01"
+            href: W1/index.qmd # Link to W1 folder's index.qmd
+          - text: "Week 02"
+            href: W2/index.qmd
+          - text: "Week 03"
+            href: W3/index.qmd
+          - text: "Week 04"
+            href: W4/index.qmd
+          - text: "Week 05"
+            href: W5/index.qmd
+          - text: "Week 06"
+            href: W6/index.qmd
+          - text: "Week 07"
+            href: W7/index.qmd
+          - text: "Week 08"
+            href: W8/index.qmd
+          - text: "Week 09"
+            href: W9/index.qmd
+          - text: "Week 10"
+            href: W10/index.qmd
+          - text: "Week 11"
+            href: W11/index.qmd
+          - text: "Week 12"
+            href: W12/index.qmd
+      - href: about.qmd
+        text: About
+
+format:
+  html:
+    theme: cosmo # A clean, common theme
+    css: styles.css
+    toc: true
+
+editor: visual
+

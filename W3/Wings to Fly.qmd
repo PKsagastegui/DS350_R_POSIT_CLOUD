@@ -1,0 +1,74 @@
+---
+title: "Wings To Fly"
+format: html
+editor: visual
+---
+
+```{r}
+library(tidyverse)
+library(nycflights13)
+library(mosaic)
+
+```
+
+```{r}
+# Build a monthly late-arrival rate for Delta (DL) flights by origin
+dl_month <- flights %>%
+  filter(
+    carrier == "DL",          # keep only Delta flights
+    !is.na(arr_delay)         # drop rows with missing arrival delay
+  ) %>%
+  mutate(
+    # Make a month label (Jan...Dec) and lock the order to 1→12
+    month_lab = factor(month, levels = 1:12, labels = month.abb)
+  ) %>%
+  group_by(origin, month_lab) %>%   # compute rates for each origin × month
+  summarise(
+    # late_rate = share of flights with arrival delay > 0 minutes
+    # (TRUE/FALSE is treated as 1/0 inside mean())
+    late_rate = mean(arr_delay > 0),
+    .groups = "drop"                 # return an ungrouped data frame
+  )
+
+# Plot: one line per origin, x = month, y = late-arrival rate
+ggplot(
+  dl_month,
+  aes(
+    x = month_lab,          # month (Jan...Dec)
+    y = late_rate,          # percent late
+    color = origin,         # color lines by origin (EWR/JFK/LGA)
+    group = origin          # ensures separate lines per origin
+  )
+) +
+  geom_line(linewidth = 1) +     # connect monthly points with lines
+  geom_point(size = 2) +         # show the monthly points themselves
+  scale_y_continuous(
+    labels = scales::percent     # format 0–1 proportions as 0%–100%
+  ) +
+  labs(
+    title = "Delta Airlines: Late-arrival rate by month",
+    subtitle = "JFK was consistently lower than the other origin airports",
+    x = NULL, y = "% late arrivals",
+    color = "Origin"
+  ) +
+  theme_minimal(base_size = 13)  # clean theme
+```
+
+```{r}
+top5 <- flights %>%
+  summarise(mean_arr = mean(arr_delay, na.rm = TRUE), flights = n(), .by = dest) %>% 
+  filter(flights >= 500) %>%                      # drop tiny goo goo ga ga samples
+  arrange(desc(mean_arr)) %>%                     # sort worst to best
+  head(5)                                         # take top 5
+
+
+ggplot(top5, aes(x = reorder(dest, mean_arr), y = mean_arr, fill = dest)) +
+  geom_hline(yintercept = 0, linetype = "dashed", linewidth = 0.5) +
+  geom_col(width = 0.7) +
+  coord_flip() + # flip it on its side
+  labs(title = "Top 5 worst Airport Destinations",
+       subtitle = "'Worst' Metric : Average Arrival Delay",
+       x = NULL, y = "Mean arrival delay (minutes)") +
+  theme_minimal(base_size = 13)+
+  theme(legend.position = "none")
+```

@@ -1,0 +1,47 @@
+---
+title: "Chipotle Functions"
+format: html
+editor: visual
+---
+
+```{r setup, include=FALSE}
+library(tidyverse)
+
+x <- '{"Monday":94,"Tuesday":76,"Wednesday":89,"Thursday":106,"Friday":130,"Saturday":128,"Sunday":58}'
+
+
+tib_fun1 <- function(string){
+
+datatibble <- tibble(
+  day = str_extract_all(x, '[A-Za-z]+')%>% 
+    unlist(),
+  
+  visits = str_extract_all(x, '[0-9]+')%>%
+    unlist() %>%
+    as.integer()
+)
+
+return(datatibble)
+
+}
+
+tib_fun1(x)
+```
+
+\[A-Za-z\]+ OR \[:alpha:\]+ \[0-9\]+ OR \[:digit:\]+
+
+```{r}
+get_max_day <- function(tbl) {
+  
+  tbl %>%
+    arrange(desc(visits)) %>%
+    slice(1)
+}
+
+dat <- tib_fun1(x)
+get_max_day(dat)
+
+
+dat <- tib_fun1(x)
+get_max_day(dat)
+```
